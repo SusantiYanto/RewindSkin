@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+
+# Local 1-click publish helper & internal draft PRD (kept local only)
+UPLOAD_KE_GITHUB.bat
+publish-github.ps1
+PRD_RewindSkin.md
+
+# OS, logs & editor clutter
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

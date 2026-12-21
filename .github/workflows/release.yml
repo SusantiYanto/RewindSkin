@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run zip
+      - run: npm test
+      - name: Generate SHA256SUMS.txt
+        working-directory: dist
+        run: sha256sum rewindskin-*.zip > SHA256SUMS.txt
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          name: RewindSkin ${{ github.ref_name }} — Cross-Browser Extension Release
+          body_path: docs/RELEASE_NOTES.md
+          make_latest: true
+          files: |
+            dist/rewindskin-*.zip
+            dist/SHA256SUMS.txt

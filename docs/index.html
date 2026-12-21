@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RewindSkin v0.1.0 — Time-Travel Any Website in One Click</title>
+  <link rel="icon" type="image/png" href="./images/icon.png" />
+  <meta name="description" content="Ultra-lightweight (< 50 KB), zero-runtime pure CSS/SVG browser extension with 7 curated retro eras for Chromium, Gecko, and Safari on Windows, Linux & macOS." />
+  <style>
+    :root {
+      --bg: #111113;
+      --bg2: #18181c;
+      --surf: #1f1f24;
+      --bd: #2e2e36;
+      --tx: #f4f4f6;
+      --tx2: #a1a1aa;
+      --tx3: #71717a;
+      --acc: #33ff66;
+      --acc-d: rgba(51, 255, 102, 0.14);
+      --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% -10%, rgba(51, 255, 102, 0.08), transparent 45%), var(--bg);
+      color: var(--tx);
+      font: 15px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    header {
+      border-bottom: 1px solid var(--bd);
+      background: rgba(17, 17, 19, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 14px var(--mono);
+      letter-spacing: 0.12em;
+    }
+    .led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--acc);
+      box-shadow: 0 0 10px var(--acc);
+    }
+    .ver {
+      font: 600 11px var(--mono);
+      color: var(--acc);
+      background: var(--acc-d);
+      border: 1px solid rgba(51, 255, 102, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; color: var(--tx2); }
+    .nav-links a:hover { color: var(--tx); }
+
+    /* Hero */
+    .hero { padding: 56px 0 40px; text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 12px var(--mono);
+      color: var(--tx2);
+      background: var(--surf);
+      border: 1px solid var(--bd);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--acc); }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--tx2);
+      font-size: 16px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font: 600 14px system-ui, sans-serif;
+      border: 1px solid var(--bd);
+      background: var(--surf);
+      color: var(--tx);
+      transition: transform 100ms, border-color 140ms, background 140ms;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #52525e; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--acc);
+      color: #09120b;
+      border-color: var(--acc);
+      box-shadow: 0 0 24px rgba(51, 255, 102, 0.22);
+    }
+    .btn-primary:hover { background: #52ff7f; border-color: #52ff7f; }
+    .detect-note { font: 12px var(--mono); color: var(--tx3); margin-bottom: 30px; }
+
+    .banner-img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--bd);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 34px 0 48px;
+    }
+    .stat {
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat strong { display: block; font: 700 22px var(--mono); color: var(--tx); }
+    .stat span { font-size: 12px; color: var(--tx3); }
+
+    /* Sections */
+    section { padding: 36px 0; border-top: 1px solid var(--bd); }
+    .sec-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sec-sub { color: var(--tx2); margin-bottom: 24px; font-size: 14.5px; }
+
+    /* 7 Eras Grid */
+    .eras {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .era {
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .era-head { display: flex; align-items: center; justify-content: space-between; }
+    .tag {
+      font: 700 11px var(--mono);
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+    }
+    .dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
+    .era h3 { font-size: 15px; }
+    .era p { font-size: 13px; color: var(--tx2); }
+
+    /* Download cards */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .dl-card {
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .dl-card.featured { border-color: var(--acc); box-shadow: 0 0 0 1px rgba(51, 255, 102, 0.25); }
+    .dl-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .dl-card p { font-size: 12.5px; color: var(--tx2); }
+    .dl-meta { font: 11px var(--mono); color: var(--tx3); margin-top: 6px; }
+    .dl-btn {
+      display: inline-flex;
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: var(--surf);
+      border: 1px solid var(--bd);
+      font: 600 12.5px var(--mono);
+      color: var(--tx);
+    }
+    .dl-btn:hover { border-color: var(--acc); color: var(--acc); }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .step {
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .step h4 { font: 700 13.5px var(--mono); margin-bottom: 8px; color: var(--acc); }
+    .step ol { padding-left: 18px; font-size: 13px; color: var(--tx2); display: flex; flex-direction: column; gap: 5px; }
+    code {
+      font: 12px var(--mono);
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--tx);
+    }
+
+    footer {
+      border-top: 1px solid var(--bd);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--tx3);
+      font-size: 13px;
+    }
+    footer a { color: var(--tx2); }
+    footer a:hover { color: var(--tx); }
+
+    @media (max-width: 680px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <span class="led"></span>
+        <span>REWINDSKIN</span>
+        <span class="ver">v0.1.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#eras">7 Eras</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/SusantiYanto/RewindSkin" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="pill">Windows · Linux · macOS · Chromium · Gecko · Safari</div>
+      <h1>Time-travel any website<br /><span>in one click.</span></h1>
+      <p>
+        An ultra-lightweight (<strong>&lt; 50 KB</strong>), zero-runtime pure CSS/SVG browser extension with
+        <strong>7 curated retro eras</strong>, smart dark/light polarity detection, zero layout shift, and 100% offline privacy.
+      </p>
+      <div class="cta-row">
+        <a id="primary-dl" class="btn btn-primary" href="https://github.com/SusantiYanto/RewindSkin/releases/download/v0.1.0/rewindskin-0.1.0-chromium-mv3.zip">
+          ⬇ Download for Chromium (v0.1.0)
+        </a>
+        <a class="btn" href="https://github.com/SusantiYanto/RewindSkin/releases/latest" target="_blank" rel="noopener">
+          All Release ZIPs
+        </a>
+        <a class="btn" href="https://github.com/SusantiYanto/RewindSkin" target="_blank" rel="noopener">
+          View Source on GitHub
+        </a>
+      </div>
+      <div id="detect-note" class="detect-note">Auto-detecting your browser package…</div>
+
+      <img class="banner-img" src="./images/hero-banner.svg" alt="RewindSkin v0.1.0 Hero Banner" />
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>&lt; 50 KB</strong><span>Total unzipped size</span></div>
+      <div class="stat"><strong>0% CPU</strong><span>Idle overhead &amp; 60 FPS</span></div>
+      <div class="stat"><strong>7 Eras</strong><span>Pure CSS &amp; GPU SVG</span></div>
+      <div class="stat"><strong>0 Calls</strong><span>100% offline privacy</span></div>
+    </div>
+
+    <section id="eras">
+      <h2 class="sec-title">7 Curated Retro Eras</h2>
+      <p class="sec-sub">Switch eras instantaneously without reloading — with live Texture Intensity, Keep Videos &amp; Images Clear, Original Font, CRT Bezel, and Site Rules Manager.</p>
+
+      <div class="eras">
+        <div class="era">
+          <div class="era-head"><span class="tag" style="color:#E3C088">1920</span><span class="dot" style="background:#F4ECD8"></span></div>
+          <h3>Broadsheet Print</h3>
+          <p>Warm aged newspaper paper, serif typography, and procedural SVG paper grain.</p>
+        </div>
+        <div class="era">
+          <div class="era-head"><span class="tag" style="color:#5AA9F0">1970</span><span class="dot" style="background:#0D3B66"></span></div>
+          <h3>Architect Blueprint</h3>
+          <p>Prussian blueprint canvas with crisp white drafting lines and technical grid.</p>
+        </div>
+        <div class="era">
+          <div class="era-head"><span class="tag" style="color:#33FF66">1983</span><span class="dot" style="background:#33FF66"></span></div>
+          <h3>Phosphor CRT</h3>
+          <p>Green &amp; Amber phosphor terminal switch, scanlines, and optional CRT bezel.</p>
+        </div>
+        <div class="era">
+          <div class="era-head"><span class="tag" style="color:#8BAC0F">1989</span><span class="dot" style="background:#9BBC0F"></span></div>
+          <h3>Handheld DMG</h3>
+          <p>Exact 4-color GameBoy olive palette with GPU SVG discrete quantization &amp; LCD grid.</p>
+        </div>
+        <div class="era">
+          <div class="era-head"><span class="tag" style="color:#00A3A3">1995</span><span class="dot" style="background:#C0C0C0"></span></div>
+          <h3>Classic 95 Web</h3>
+          <p>0px-shift 3D inset bevel controls, sharp corners, and classic blue underlined links.</p>
+        </div>
+        <div class="era">
+          <div class="era-head"><span class="tag" style="color:#6BB5FF">2000</span><span class="dot" style="background:linear-gradient(#fff,#8db8e6)"></span></div>
+          <h3>Y2K Gloss</h3>
+          <p>Silver-blue metallic buttons, Verdana/Tahoma UI, and crisp cyber sheen.</p>
+        </div>
+        <div class="era">
+          <div class="era-head"><span class="tag" style="color:#E4E4DF">E-INK</span><span class="dot" style="background:#F5F5F0"></span></div>
+          <h3>Paper Reader</h3>
+          <p>Glare-free matte monochrome e-paper designed for calm, long-form reading.</p>
+        </div>
+      </div>
+
+      <img class="banner-img" src="./images/eras-showcase.svg" alt="RewindSkin 7 Eras Showcase" />
+    </section>
+
+    <section id="downloads">
+      <h2 class="sec-title">Download v0.1.0 Packages</h2>
+      <p class="sec-sub">Every package is built from a single zero-runtime codebase and verified with SHA-256 checksums.</p>
+
+      <div class="dl-grid">
+        <div id="card-chromium" class="dl-card">
+          <div>
+            <h3>Chromium MV3</h3>
+            <p>Chrome, Brave, Edge, Opera, Vivaldi, Arc, Ungoogled Chromium, Thorium, Orion.</p>
+            <div class="dl-meta">~20.0 KB ZIP · 49.6 KB unzipped</div>
+          </div>
+          <a class="dl-btn" href="https://github.com/SusantiYanto/RewindSkin/releases/download/v0.1.0/rewindskin-0.1.0-chromium-mv3.zip">Download Chromium ZIP</a>
+        </div>
+
+        <div id="card-gecko" class="dl-card">
+          <div>
+            <h3>Gecko MV3</h3>
+            <p>Firefox (109+/127+), Zen Browser, LibreWolf, Floorp, Waterfox, Mullvad, Tor.</p>
+            <div class="dl-meta">~20.1 KB ZIP · 49.8 KB unzipped</div>
+          </div>
+          <a class="dl-btn" href="https://github.com/SusantiYanto/RewindSkin/releases/download/v0.1.0/rewindskin-0.1.0-gecko-mv3.zip">Download Gecko ZIP</a>
+        </div>
+
+        <div id="card-safari" class="dl-card">
+          <div>
+            <h3>Safari MV3</h3>
+            <p>Safari 15.4+ on macOS &amp; iOS via Xcode Web Extension converter.</p>
+            <div class="dl-meta">~20.0 KB ZIP · 49.6 KB unzipped</div>
+          </div>
+          <a class="dl-btn" href="https://github.com/SusantiYanto/RewindSkin/releases/download/v0.1.0/rewindskin-0.1.0-safari-mv3.zip">Download Safari ZIP</a>
+        </div>
+
+        <div id="card-mv2" class="dl-card">
+          <div>
+            <h3>Universal MV2</h3>
+            <p>Legacy Gecko / ESR and MV2-only WebExtension browser forks.</p>
+            <div class="dl-meta">~20.1 KB ZIP · 49.7 KB unzipped</div>
+          </div>
+          <a class="dl-btn" href="https://github.com/SusantiYanto/RewindSkin/releases/download/v0.1.0/rewindskin-0.1.0-universal-mv2.zip">Download MV2 ZIP</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="sec-title">Quick Installation</h2>
+      <p class="sec-sub">Takes less than 30 seconds — no accounts, no telemetry, works immediately offline.</p>
+      <div class="steps">
+        <div class="step">
+          <h4>Chromium (Chrome / Brave / Edge)</h4>
+          <ol>
+            <li>Extract <code>rewindskin-0.1.0-chromium-mv3.zip</code>.</li>
+            <li>Open <code>chrome://extensions</code> or <code>brave://extensions</code>.</li>
+            <li>Enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and pick the folder.</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h4>Gecko (Firefox / Zen / LibreWolf)</h4>
+          <ol>
+            <li>Extract <code>rewindskin-0.1.0-gecko-mv3.zip</code>.</li>
+            <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+            <li>Click <strong>Load Temporary Add-on</strong> and select <code>manifest.json</code>.</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h4>Safari (macOS)</h4>
+          <ol>
+            <li>Extract <code>rewindskin-0.1.0-safari-mv3.zip</code>.</li>
+            <li>Run <code>xcrun safari-web-extension-converter</code> on the extracted folder.</li>
+            <li>Build in Xcode and enable in Safari Extensions.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      RewindSkin v0.1.0 · MIT License ·
+      <a href="https://github.com/SusantiYanto/RewindSkin" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://github.com/SusantiYanto/RewindSkin/releases/latest" target="_blank" rel="noopener">Releases</a> ·
+      <a href="https://github.com/SusantiYanto/RewindSkin/issues" target="_blank" rel="noopener">Report an Issue</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent;
+      const base = 'https://github.com/SusantiYanto/RewindSkin/releases/download/v0.1.0/';
+      const btn = document.getElementById('primary-dl');
+      const note = document.getElementById('detect-note');
+      let target = 'chromium';
+      let label = 'Chromium (Chrome / Brave / Edge)';
+      let file = 'rewindskin-0.1.0-chromium-mv3.zip';
+
+      if (/Firefox|Gecko\/\d+/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Safari/i.test(ua)) {
+        target = 'gecko';
+        label = 'Gecko (Firefox / Zen / LibreWolf)';
+        file = 'rewindskin-0.1.0-gecko-mv3.zip';
+      } else if (/Safari/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Brave/i.test(ua)) {
+        target = 'safari';
+        label = 'Safari (macOS / iOS)';
+        file = 'rewindskin-0.1.0-safari-mv3.zip';
+      }
+
+      btn.href = base + file;
+      btn.textContent = '⬇ Download for ' + label + ' (v0.1.0)';
+      note.textContent = 'Recommended package detected: ' + file;
+      const card = document.getElementById('card-' + target);
+      if (card) card.classList.add('featured');
+    })();
+  </script>
+</body>
+</html>

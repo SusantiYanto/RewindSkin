@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RewindSkin</title>
+<link rel="stylesheet" href="./popup.css" />
+</head>
+<body>
+<main class="c" data-era="1983" data-enabled="false" data-crt="green">
+  <header class="hd">
+    <div class="hr">
+      <div class="fx"><span id="status-led" class="led"></span><h1 class="bt">REWINDSKIN</h1></div>
+      <div class="ss" role="tablist">
+        <button id="scope-global" class="sb" type="button" role="tab" aria-selected="false">Global</button>
+        <button id="scope-site" class="sb on" type="button" role="tab" aria-selected="true">Site</button>
+      </div>
+    </div>
+    <div class="hr">
+      <div class="dm">
+        <span id="domain-label" class="dt">loading...</span>
+        <button id="reset-site-btn" class="mb" type="button" hidden title="Reset to Global">Reset</button>
+      </div>
+      <button id="power-toggle" class="pw" type="button" role="switch" aria-checked="false">
+        <span class="pt"><span class="ph"></span></span>
+        <span id="power-label" class="pl">OFF</span>
+      </button>
+    </div>
+    <div id="fallback-banner" class="fb" role="status" hidden></div>
+  </header>
+
+  <div id="main-view">
+    <div id="global-exclude-bar" class="eb" hidden>
+      <span id="exclude-summary" class="dt">All sites active</span>
+      <div class="fx"><button id="quick-exclude-btn" class="mb" type="button" hidden>Exclude</button><button id="open-rules-inline" class="mb" type="button">Manage</button></div>
+    </div>
+
+    <section class="sec">
+      <div class="sh"><h2 class="sl">SELECT ERA</h2><span id="status-toast" class="st" aria-live="polite"></span></div>
+      <div id="era-grid" class="eg" role="radiogroup" aria-label="Select Era"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sh"><label for="intensity-slider" class="sl">TEXTURE INTENSITY</label><span id="intensity-value" class="iv">65%</span></div>
+      <input id="intensity-slider" class="fd" type="range" min="0" max="100" value="65" />
+    </section>
+
+    <section class="sec os">
+      <label class="or" for="preserve-media"><input id="preserve-media" type="checkbox" checked /><span class="ck"></span><span>Keep videos &amp; images clear</span></label>
+      <div class="og">
+        <label class="or" for="keep-font"><input id="keep-font" type="checkbox" /><span class="ck"></span><span>Original font</span></label>
+        <label class="or" for="crt-bezel"><input id="crt-bezel" type="checkbox" /><span class="ck"></span><span>CRT bezel</span></label>
+      </div>
+    </section>
+  </div>
+
+  <section id="rules-view" class="rv" hidden>
+    <div class="hr"><h2 class="sl">SITE RULES &amp; EXCLUSIONS</h2><button id="close-rules-btn" class="mb" type="button">← Back</button></div>
+    <form id="exclude-form" class="ef">
+      <input id="exclude-input" class="ei" type="text" placeholder="e.g. youtube.com" autocomplete="off" spellcheck="false" />
+      <button class="es" type="submit">Disable</button>
+    </form>
+    <p class="rh">Turn OFF any site to exclude it in Global mode, or remove rules to follow Global.</p>
+    <ul id="rules-list" class="rl"></ul>
+    <div id="rules-empty" class="re" hidden>No site rules yet. Add a domain above to disable it in Global mode.</div>
+  </section>
+
+  <footer class="ft">
+    <span id="shortcut-hint" class="kh" title="Toggle: Alt+Shift+R • Cycle: Alt+Shift+E"><kbd id="shortcut-kbd">Alt+Shift+R</kbd></span>
+    <div class="fx"><button id="rules-btn" class="mb" type="button">Sites (0)</button><span class="vt">v0.1.0</span></div>
+  </footer>
+</main>
+<script src="./popup.js"></script>
+</body>
+</html>

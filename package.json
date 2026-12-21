@@ -1,0 +1,22 @@
+{
+  "name": "rewindskin",
+  "version": "0.1.0",
+  "description": "Time-travel any website in one click — ultra-lightweight, zero-runtime pure CSS/SVG, cross-OS & cross-browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "zip": "node scripts/build.mjs --zip",
+    "build:chromium": "node scripts/build.mjs --target=chromium-mv3",
+    "build:gecko": "node scripts/build.mjs --target=gecko-mv3",
+    "build:safari": "node scripts/build.mjs --target=safari-mv3",
+    "build:mv2": "node scripts/build.mjs --target=universal-mv2",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.4",
+    "typescript": "^5.8.2"
+  }
+}
